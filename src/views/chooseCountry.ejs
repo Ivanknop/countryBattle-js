@@ -1,0 +1,30 @@
+<%- include('header') %>
+
+    <h1 class="h1">ELIJA A SU PAÍS Y PREPARESE PARA LA GUERRA</h1>
+    <div class="local-form">
+    <form action="/start-fight" method="get">
+    <table class="table bg-info">
+        <tr>
+            <th>
+                <h2 class="h2-country">PAIS PRINCIPAL</h2>
+            </th>
+        </tr>
+        <tr>
+            <td>
+                <label for="player">Elegí tu País</label>
+                <select name="player" id="player">
+                    <% for(let country of country_db) { %>
+                        <option value="<%= country.getName() %>">
+                            <%= country.getName() %>
+                        </option>
+                    <% } %>
+                </select>
+                <button type="submit" class="button-chose-country">
+                    Elegir País
+                </button>
+            </td>
+        </tr>
+    </table>
+    </form>
+</div>
+<%- include('footer') %>
